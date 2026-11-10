@@ -1,8 +1,8 @@
 package com.example.aplicacinandroidfinal.lista.modelo
 
 class TipoVinilo(
-    val tipoMusica: String,
-
+    val genero: String,
+    val descripcion: String
 ) {
 
 }

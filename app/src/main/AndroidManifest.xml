@@ -22,7 +22,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".lista.PantallaLista"
+            android:name=".lista.vista.PantallaLista"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

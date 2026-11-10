@@ -21,8 +21,8 @@ class ListaTipoVinilo :RepositorioTipoVinilo {
 
     override fun buscarTipoVinilo(id: Int): TipoVinilo = listaTipoVinilo[id]
 
-    override fun longitudTipoVinilo() {
-        listaTipoVinilo.size
+        override fun longitud(): Int {
+        return listaTipoVinilo.size
     }
 
 }

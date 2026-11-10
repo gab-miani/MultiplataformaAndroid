@@ -15,5 +15,5 @@ interface RepositorioTipoVinilo {
 
     fun buscarTipoVinilo(id: Int) : TipoVinilo
 
-    fun longitudTipoVinilo();
+    fun longitud(): Int
 }

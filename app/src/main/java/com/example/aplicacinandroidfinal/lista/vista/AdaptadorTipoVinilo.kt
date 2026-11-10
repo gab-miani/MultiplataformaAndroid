@@ -1,12 +1,16 @@
 package com.example.aplicacinandroidfinal.lista.vista
 
 import android.content.Context
+import android.content.Intent
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aplicacinandroidfinal.MainActivity
 import com.example.aplicacinandroidfinal.R
+import kotlin.jvm.java
 
 class AdaptadorTipoVinilo (val contexto: Context) : RecyclerView.Adapter<AdaptadorTipoVinilo.CreadorItems>() {
     val inflador = contexto.getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
@@ -23,8 +27,23 @@ class AdaptadorTipoVinilo (val contexto: Context) : RecyclerView.Adapter<Adaptad
         holder: CreadorItems,
         position: Int
     ) {
-        val personaje = MainActivity.listaPersonajes.buscar(position)
-        holder.itemView.findViewById<TextView>(R.id.tarjetaNombre).text = personaje.nombre
+        val genero = MainActivity.listaGenero.buscarTipoVinilo(position)
+        holder.itemView.findViewById<TextView>(R.id.tarjetaTipoVinilo).text = genero.genero
     }
 
+    override fun getItemCount(): Int {
+        return MainActivity.listaGenero.longitud()
+    }
+
+    class CreadorItems(ItemView: View, val contexto2: Context) : RecyclerView.ViewHolder(ItemView) {
+        init {
+            val layout = itemView.findViewById<LinearLayout>(R.id.base_tarjeta)
+            layout.setOnClickListener {
+                val posicion = bindingAdapterPosition
+                val intent = Intent(contexto2, PantallaLista::class.java)
+                intent.putExtra("numero género", posicion)
+                contexto2.startActivity(intent)
+            }
+        }
+    }
 }

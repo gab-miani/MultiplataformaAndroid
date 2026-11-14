@@ -27,8 +27,15 @@ class AdaptadorTipoVinilo (val contexto: Context) : RecyclerView.Adapter<Adaptad
         holder: CreadorItems,
         position: Int
     ) {
-        val genero = MainActivity.listaGenero.buscarTipoVinilo(position)
-        holder.itemView.findViewById<TextView>(R.id.tarjetaTipoVinilo).text = genero.genero
+        val vinilo = MainActivity.listaGenero.buscarTipoVinilo(position)
+
+        holder.itemView.findViewById<TextView>(R.id.tarjetaTipoVinilo).text = vinilo.album
+
+        holder.itemView.findViewById<TextView>(R.id.tarjetaArtista)
+            .text = vinilo.artista
+
+        holder.itemView.findViewById<TextView>(R.id.tarjetaDescripcionTipo)
+            .text = vinilo.descripcion
     }
 
     override fun getItemCount(): Int {

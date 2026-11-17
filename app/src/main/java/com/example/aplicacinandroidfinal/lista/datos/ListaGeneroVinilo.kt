@@ -1,28 +1,32 @@
 package com.example.aplicacinandroidfinal.lista.datos
 
+import com.example.aplicacinandroidfinal.lista.modelo.Genero
 import com.example.aplicacinandroidfinal.lista.modelo.TipoVinilo
 
-class ListaGeneroVinilo : RepositorioTipo{
-    private val lista: MutableList<TipoVinilo> = mutableListOf()
+class ListaGeneroVinilo : RepositorioGenero {
+    private val lista: MutableList<Genero> = mutableListOf()
 
-    override fun nuevoTipoVinilo (tv: TipoVinilo)
-    {
-        lista.add(tv)
+    override fun nuevoGenero(g: Genero) {
+        lista.add(g)
     }
 
-    override fun eliminarTipoVinilo (id: Int)
-    {
+    override fun eliminarGenero(id: Int) {
         lista.removeAt(id)
     }
 
-    override fun modificarTipoVinilo(
+    override fun modificarGenero(
         id: Int,
-        tv: TipoVinilo)
-    {
-        lista[id] = tv
+        g: Genero
+    ) {
+        lista[id] = g
     }
 
-    override fun buscarTipoVinilo(id: Int): TipoVinilo = lista[id]
+    override fun buscarGenero(id: Int): Genero {
+        return lista[id]
+    }
 
-    override fun longitud(): Int = lista.size
+    override fun longitud(): Int {
+        return lista.size
+    }
+
 }

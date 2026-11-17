@@ -2,30 +2,32 @@ package com.example.aplicacinandroidfinal
 
 import android.content.Intent
 import android.os.Bundle
-import android.widget.Button
+import android.widget.ImageButton
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.aplicacinandroidfinal.lista.datos.ListaTipoVinilo
+import com.example.aplicacinandroidfinal.lista.datos.ListaGeneroVinilo
 import com.example.aplicacinandroidfinal.lista.vista.PantallaLista
 
 class MainActivity : AppCompatActivity() {
     companion object {
-        val listaGenero = ListaTipoVinilo()
+        val listaGenero = ListaGeneroVinilo()
+
+
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         listaGenero.poblar()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.base_tarjeta)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.base)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
 
-        findViewById<Button>(R.id.btnLista).setOnClickListener {
+        findViewById<ImageButton>(R.id.btnLista).setOnClickListener {
             val intent = Intent(this, PantallaLista::class.java)
             startActivity(intent)
         }

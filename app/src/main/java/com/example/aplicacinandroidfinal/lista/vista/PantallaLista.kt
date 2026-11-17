@@ -28,13 +28,12 @@ class PantallaLista : AppCompatActivity() {
         }
 
         val recycler = findViewById<RecyclerView>(R.id.lista)
+
         if (id == -1) {
             // Primera lista: los géneros
-            title = "Géneros"
             recycler.adapter = AdaptadorGenero(this)
         } else {
             // Segunda lista: los vinilos de ese género
-            title = RepositorioSingleton.instance.generos.buscarGenero(id).nombre
             recycler.adapter = AdaptadorTipoVinilo(this, id)
         }
         recycler.layoutManager = LinearLayoutManager(this)

@@ -28,7 +28,8 @@
             android:height="50dp"
             android:ems="10"
             android:hint="Álbum"
-            android:inputType="text" />
+            android:inputType="text"
+            android:minHeight="48dp" />
     </LinearLayout>
 
     <LinearLayout
@@ -51,7 +52,8 @@
             android:height="50dp"
             android:ems="10"
             android:hint="Artista"
-            android:inputType="text" />
+            android:inputType="text"
+            android:minHeight="48dp" />
     </LinearLayout>
 
     <LinearLayout

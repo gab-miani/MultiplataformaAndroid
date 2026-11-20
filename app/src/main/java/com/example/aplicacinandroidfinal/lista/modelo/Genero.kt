@@ -4,8 +4,8 @@ import com.example.aplicacinandroidfinal.lista.datos.ListaTipoVinilo
 import com.example.aplicacinandroidfinal.lista.datos.RepositorioTipo
 
 class Genero(
-    val nombre: String,
-    val descripcion: String,
+    var nombre: String,
+    var descripcion: String,
     val imagen: Int
 ) {
     val vinilos: RepositorioTipo = ListaTipoVinilo()

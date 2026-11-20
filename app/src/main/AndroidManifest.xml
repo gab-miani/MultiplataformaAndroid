@@ -26,11 +26,11 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".Tarjetas"
+            android:name=".lista.vista.PantallaVinilo"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".lista.vista.Genero"
+            android:name=".lista.vista.EditarActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

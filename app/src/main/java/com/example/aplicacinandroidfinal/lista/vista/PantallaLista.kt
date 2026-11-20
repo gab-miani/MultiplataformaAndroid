@@ -8,7 +8,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aplicacinandroidfinal.R
-import com.example.aplicacinandroidfinal.lista.datos.RepositorioSingleton
 
 class PantallaLista : AppCompatActivity() {
 
@@ -28,7 +27,6 @@ class PantallaLista : AppCompatActivity() {
         }
 
         val recycler = findViewById<RecyclerView>(R.id.lista)
-
         if (id == -1) {
             // Primera lista: los géneros
             recycler.adapter = AdaptadorGenero(this)
@@ -39,4 +37,8 @@ class PantallaLista : AppCompatActivity() {
         recycler.layoutManager = LinearLayoutManager(this)
     }
 
+    override fun onResume() {
+        super.onResume()
+        findViewById<RecyclerView>(R.id.lista).adapter?.notifyDataSetChanged()
+    }
 }

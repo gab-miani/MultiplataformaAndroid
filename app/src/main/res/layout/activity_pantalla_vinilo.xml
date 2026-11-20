@@ -7,6 +7,14 @@
     android:orientation="vertical"
     tools:context=".lista.vista.PantallaVinilo">
 
+    <androidx.appcompat.widget.Toolbar
+        android:id="@+id/toolbarVinilo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="?attr/colorPrimary"
+        android:minHeight="?attr/actionBarSize"
+        android:theme="?attr/actionBarTheme" />
+
     <TextView
         android:id="@+id/textAlbum"
         android:layout_width="match_parent"

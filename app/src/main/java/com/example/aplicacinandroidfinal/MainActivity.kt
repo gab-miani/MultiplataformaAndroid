@@ -7,17 +7,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.aplicacinandroidfinal.lista.datos.ListaGeneroVinilo
 import com.example.aplicacinandroidfinal.lista.vista.PantallaLista
 
 class MainActivity : AppCompatActivity() {
-    companion object {
-        val listaGenero = ListaGeneroVinilo()
 
-
-    }
     override fun onCreate(savedInstanceState: Bundle?) {
-        listaGenero.poblar()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
@@ -32,5 +26,4 @@ class MainActivity : AppCompatActivity() {
             startActivity(intent)
         }
     }
-
 }

@@ -1,12 +1,16 @@
 package com.example.aplicacinandroidfinal.lista.vista
 
+import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.TextView
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
+import androidx.appcompat.widget.Toolbar
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.aplicacinandroidfinal.R
@@ -19,10 +23,13 @@ class PantallaVinilo : AppCompatActivity() {
         const val NUMERO_VINILO = "numero vinilo"
     }
 
+    var idGenero: Int = -1
+    var idVinilo: Int = -1
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        val idGenero = intent.extras?.getInt(NUMERO_GENERO) ?: 0
-        val idVinilo = intent.extras?.getInt(NUMERO_VINILO) ?: 0
+        idGenero = intent.getIntExtra(NUMERO_GENERO, 0)
+        idVinilo = intent.getIntExtra(NUMERO_VINILO, 0)
         enableEdgeToEdge()
         setContentView(R.layout.activity_pantalla_vinilo)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -30,7 +37,13 @@ class PantallaVinilo : AppCompatActivity() {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
         }
+        val barra = findViewById<Toolbar>(R.id.toolbarVinilo)
+        setSupportActionBar(barra)
+    }
 
+    // Se ejecuta también al volver de editar, así se ven los cambios
+    override fun onResume() {
+        super.onResume()
         val genero = RepositorioSingleton.instance.generos.buscarGenero(idGenero)
         val vinilo = genero.vinilos.buscarTipoVinilo(idVinilo)
 
@@ -40,5 +53,23 @@ class PantallaVinilo : AppCompatActivity() {
         findViewById<TextView>(R.id.textArtista).text = vinilo.artista
         findViewById<TextView>(R.id.textDescripcion).text = vinilo.descripcion
         findViewById<RatingBar>(R.id.ratingBar).rating = vinilo.opinion.toFloat()
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.menu_vista_vinilo, menu)
+        return super.onCreateOptionsMenu(menu)
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.botonMenuEditar -> {
+                val intent = Intent(this, EditarActivity::class.java)
+                intent.putExtra(NUMERO_GENERO, idGenero)
+                intent.putExtra(NUMERO_VINILO, idVinilo)
+                startActivity(intent)
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
     }
 }

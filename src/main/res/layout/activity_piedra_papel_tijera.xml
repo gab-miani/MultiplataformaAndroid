@@ -2,7 +2,7 @@
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:id="@+id/main"
+    android:id="@+id/txtTexto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     tools:context=".piedraPapelTijera.vista.PiedraPapelTijera">
@@ -21,10 +21,12 @@
         android:id="@+id/imgIA"
         android:layout_width="140dp"
         android:layout_height="139dp"
-        android:layout_marginTop="58dp"
+        android:layout_marginTop="88dp"
+        android:layout_marginBottom="87dp"
+        app:layout_constraintBottom_toBottomOf="@+id/txtTextoPPT"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/txtPerdidas"
+        app:layout_constraintTop_toTopOf="@+id/txtGanadas"
         app:srcCompat="@drawable/interrogacionppt" />
 
     <ImageView
@@ -42,7 +44,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="21dp"
-        android:layout_marginEnd="12dp"
+        android:layout_marginEnd="13dp"
         android:background="@null"
         android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="@+id/btnPapel"
@@ -70,7 +72,7 @@
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:layout_marginStart="26dp"
-        android:layout_marginEnd="27dp"
+        android:layout_marginEnd="25dp"
         android:background="@null"
         android:scaleType="fitCenter"
         app:layout_constraintBottom_toBottomOf="@+id/btnPapel"
@@ -106,6 +108,15 @@
         android:layout_marginBottom="16dp"
         android:text="Tu"
         app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <TextView
+        android:id="@+id/txtTextoPPT"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="84dp"
+        app:layout_constraintBottom_toTopOf="@+id/imgUsuario"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />
 

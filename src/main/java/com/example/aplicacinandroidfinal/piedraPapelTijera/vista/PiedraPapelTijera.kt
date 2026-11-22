@@ -18,7 +18,7 @@ class PiedraPapelTijera : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContentView(R.layout.activity_piedra_papel_tijera)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.txtTexto)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets
@@ -50,11 +50,13 @@ class PiedraPapelTijera : AppCompatActivity() {
             } else {
                 imgUsuario.setImageResource(R.drawable.tijera)
             }
-        val ganadas = PiedraPapelTijeraControlador.instance.ganada
-        val perdidas = PiedraPapelTijeraControlador.instance.perdidas
+            val texto = PiedraPapelTijeraControlador.instance.jugada(usuario, sacaIa)
+            val ganadas = PiedraPapelTijeraControlador.instance.ganada
+            val perdidas = PiedraPapelTijeraControlador.instance.perdidas
 
-             PiedraPapelTijeraControlador.instance.jugada(usuario, sacaIa)
+            findViewById<TextView>(R.id.txtTextoPPT).text=texto
             findViewById<TextView>(R.id.txtGanadas).text = "Ganadas: " + ganadas
             findViewById<TextView>(R.id.txtPerdidas).text = "Perdidas: " + perdidas
-    }
+
+        }
 }

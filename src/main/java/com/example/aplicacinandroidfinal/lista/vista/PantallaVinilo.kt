@@ -32,7 +32,7 @@ class PantallaVinilo : AppCompatActivity() {
         idVinilo = intent.getIntExtra(NUMERO_VINILO, 0)
         enableEdgeToEdge()
         setContentView(R.layout.activity_pantalla_vinilo)
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.txtTexto)) { v, insets ->
             val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
             insets

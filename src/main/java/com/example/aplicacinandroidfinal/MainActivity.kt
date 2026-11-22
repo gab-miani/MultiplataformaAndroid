@@ -25,5 +25,9 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, PantallaLista::class.java)
             startActivity(intent)
         }
+        findViewById<ImageButton>(R.id.btnJuego).setOnClickListener {
+            val intent = Intent(this, pantalla_juegos::class.java)
+            startActivity(intent)
+        }
     }
 }

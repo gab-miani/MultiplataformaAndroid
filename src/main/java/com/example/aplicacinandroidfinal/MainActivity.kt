@@ -7,6 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.example.aplicacinandroidfinal.conversor.vista.PantallaConversor
 import com.example.aplicacinandroidfinal.lista.vista.PantallaLista
 
 class MainActivity : AppCompatActivity() {
@@ -29,5 +30,10 @@ class MainActivity : AppCompatActivity() {
             val intent = Intent(this, pantalla_juegos::class.java)
             startActivity(intent)
         }
+        findViewById<ImageButton>(R.id.btnConversor).setOnClickListener {
+            val intent= Intent(this, PantallaConversor::class.java)
+            startActivity(intent)
+        }
     }
+
 }

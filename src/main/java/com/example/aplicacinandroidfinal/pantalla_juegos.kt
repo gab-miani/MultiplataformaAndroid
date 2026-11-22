@@ -7,7 +7,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.example.aplicacinandroidfinal.piedraPapelTijera.vista.PiedraPapelTijera
+import com.example.aplicacinandroidfinal.piedraPapelTijera.vista.PantallaPiedraPapelTijera
 
 class pantalla_juegos : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -20,7 +20,7 @@ class pantalla_juegos : AppCompatActivity() {
             insets
         }
         findViewById<ImageButton>(R.id.btnPPT).setOnClickListener {
-            val intent = Intent(this, PiedraPapelTijera::class.java)
+            val intent = Intent(this, PantallaPiedraPapelTijera::class.java)
             startActivity(intent)
         }
     }

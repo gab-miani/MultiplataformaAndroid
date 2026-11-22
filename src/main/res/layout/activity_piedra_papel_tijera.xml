@@ -5,7 +5,7 @@
     android:id="@+id/txtTexto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".piedraPapelTijera.vista.PiedraPapelTijera">
+    tools:context=".piedraPapelTijera.vista.PantallaPiedraPapelTijera">
 
     <TextView
         android:id="@+id/textoIA"

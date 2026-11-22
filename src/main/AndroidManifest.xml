@@ -34,7 +34,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".piedraPapelTijera.vista.PiedraPapelTijera"
+            android:name=".piedraPapelTijera.vista.PantallaPiedraPapelTijera"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
@@ -42,7 +42,7 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".conversor.vista.conversor"
+            android:name=".conversor.vista.PantallaConversor"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
     </application>

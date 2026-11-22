@@ -2,12 +2,10 @@ package com.example.aplicacinandroidfinal.lista.vista
 
 import android.content.Intent
 import android.os.Bundle
-import android.text.InputType
 import android.view.Menu
 import android.view.MenuItem
-import android.widget.EditText
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.Toolbar
 import androidx.core.view.ViewCompat
@@ -16,8 +14,6 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.aplicacinandroidfinal.R
 import com.example.aplicacinandroidfinal.lista.datos.RepositorioSingleton
-import com.example.aplicacinandroidfinal.lista.modelo.Genero
-import com.example.aplicacinandroidfinal.lista.modelo.TipoVinilo
 
 class PantallaLista : AppCompatActivity() {
 
@@ -41,11 +37,8 @@ class PantallaLista : AppCompatActivity() {
 
         val recycler = findViewById<RecyclerView>(R.id.lista)
         if (idGenero == -1) {
-            supportActionBar?.title = "Géneros"
             recycler.adapter = AdaptadorGenero(this)
         } else {
-            supportActionBar?.title =
-                RepositorioSingleton.instance.generos.buscarGenero(idGenero).nombre
             recycler.adapter = AdaptadorTipoVinilo(this, idGenero)
         }
         recycler.layoutManager = LinearLayoutManager(this)
@@ -53,13 +46,19 @@ class PantallaLista : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (idGenero == -1) {
+            supportActionBar?.title = "Géneros"
+        } else {
+            supportActionBar?.title =
+                RepositorioSingleton.instance.generos.buscarGenero(idGenero).nombre
+        }
         findViewById<RecyclerView>(R.id.lista).adapter?.notifyDataSetChanged()
     }
 
     override fun onCreateOptionsMenu(menu: Menu?): Boolean {
         menuInflater.inflate(R.menu.menu_lista, menu)
-        //Editar en genero
         menu?.findItem(R.id.editarbtn)?.isVisible = (idGenero != -1)
+        menu?.findItem(R.id.eliminaarbtn)?.isVisible = (idGenero != -1)
         return super.onCreateOptionsMenu(menu)
     }
 
@@ -67,78 +66,50 @@ class PantallaLista : AppCompatActivity() {
         return when (item.itemId) {
             R.id.nuevobtn -> {
                 if (idGenero == -1) {
-                    dialogoNuevoGenero()
+                    nuevoGenero()
                 } else {
                     nuevoAlbum()
                 }
                 true
             }
             R.id.editarbtn -> {
-                dialogoEditarGenero()
+                editarGenero()
                 true
             }
             R.id.eliminaarbtn -> {
-                dialogoEliminarGenero()
+                eliminarGenero()
                 true
             }
             else -> super.onOptionsItemSelected(item)
         }
     }
 
-    private fun dialogoEliminarGenero() {
-        TODO("Not yet implemented")
+    // Abre el formulario vacío para crear un género
+    private fun nuevoGenero() {
+        val intent = Intent(this, EditarGenero::class.java)
+        startActivity(intent)
     }
 
-    private fun dialogoNuevoGenero() {
-        val entrada = EditText(this)
-        entrada.inputType = InputType.TYPE_CLASS_TEXT
-        entrada.isSingleLine = true
-
-        val dialogo = AlertDialog.Builder(this)
-            .setTitle("Nuevo género")
-            .setMessage("Nombre del género")
-            .setView(entrada)
-            .setPositiveButton("Aceotar") { d, wb ->
-                val nombre = entrada.text.toString()
-                if (nombre.isNotEmpty()) {
-                    RepositorioSingleton.instance.generos.nuevoGenero(
-                        Genero(nombre, "Nuevo género", R.drawable.ic_launcher_foreground)
-                    )
-                    findViewById<RecyclerView>(R.id.lista).adapter?.notifyDataSetChanged()
-                }
-            }
-            .setNegativeButton("Cancelar", null)
-        dialogo.show()
+    // Abre el formulario con los datos del género actual
+    private fun editarGenero() {
+        val intent = Intent(this, EditarGenero::class.java)
+        intent.putExtra(NUMERO_GENERO, idGenero)
+        startActivity(intent)
     }
 
-    private fun dialogoEditarGenero() {
-        val genero = RepositorioSingleton.instance.generos.buscarGenero(idGenero)
-        val entrada = EditText(this)
-        entrada.inputType = InputType.TYPE_CLASS_TEXT
-        entrada.isSingleLine = true
-        entrada.setText(genero.nombre)
-
-        val dialogo = AlertDialog.Builder(this)
-            .setTitle("Editar género")
-            .setMessage("Nuevo nombre")
-            .setView(entrada)
-            .setPositiveButton("OK") { d, wb ->
-                val nombre = entrada.text.toString()
-                if (nombre.isNotEmpty()) {
-                    genero.nombre = nombre
-                    supportActionBar?.title = nombre
-                }
-            }
-            .setNegativeButton("Cancelar", null)
-        dialogo.show()
-    }
-
+    // Abre el formulario vacío para crear un álbum en este género
     private fun nuevoAlbum() {
-        val genero = RepositorioSingleton.instance.generos.buscarGenero(idGenero)
-        genero.vinilos.nuevoTipoVinilo(TipoVinilo("Nuevo álbum", "Artista", "Descripción", 0))
         val intent = Intent(this, EditarActivity::class.java)
         intent.putExtra(PantallaVinilo.NUMERO_GENERO, idGenero)
-        intent.putExtra(PantallaVinilo.NUMERO_VINILO, genero.vinilos.longitud() - 1)
         startActivity(intent)
+    }
+
+    // Elimina el género actual (con todos sus álbumes) y vuelve a la lista de géneros
+    private fun eliminarGenero() {
+        val generos = RepositorioSingleton.instance.generos
+        val nombre = generos.buscarGenero(idGenero).nombre
+        generos.eliminarGenero(idGenero)
+        Toast.makeText(this, "Género \"$nombre\" eliminado", Toast.LENGTH_SHORT).show()
+        finish()
     }
 }

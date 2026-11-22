@@ -7,6 +7,7 @@ import android.view.MenuItem
 import android.widget.ImageView
 import android.widget.RatingBar
 import android.widget.TextView
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.content.res.AppCompatResources
@@ -69,7 +70,20 @@ class PantallaVinilo : AppCompatActivity() {
                 startActivity(intent)
                 true
             }
+            R.id.botonMenuEliminar -> {
+                eliminarAlbum()
+                true
+            }
             else -> super.onOptionsItemSelected(item)
         }
+    }
+
+    // Elimina este album y vuleve a la lista de albumes
+    private fun eliminarAlbum() {
+        val genero = RepositorioSingleton.instance.generos.buscarGenero(idGenero)
+        val album = genero.vinilos.buscarTipoVinilo(idVinilo).album
+        genero.vinilos.eliminarTipoVinilo(idVinilo)
+        Toast.makeText(this, "Álbum \"$album\" eliminado", Toast.LENGTH_SHORT).show()
+        finish()
     }
 }

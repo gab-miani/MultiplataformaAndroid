@@ -1,7 +1,6 @@
 package com.example.aplicacinandroidfinal.lista.datos
 
 import com.example.aplicacinandroidfinal.lista.modelo.Genero
-import com.example.aplicacinandroidfinal.lista.modelo.TipoVinilo
 
 class ListaGeneroVinilo : RepositorioGenero {
     private val lista: MutableList<Genero> = mutableListOf()

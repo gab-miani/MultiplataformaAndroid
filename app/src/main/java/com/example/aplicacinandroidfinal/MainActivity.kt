@@ -8,6 +8,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import com.example.aplicacinandroidfinal.calculadora.Calculadora
+import com.example.aplicacinandroidfinal.conversor.vista.PantallaConversor
+import com.example.aplicacinandroidfinal.juegos.PantallaJuegos
 import com.example.aplicacinandroidfinal.lista.vista.PantallaLista
 
 class MainActivity : AppCompatActivity() {
@@ -29,6 +31,16 @@ class MainActivity : AppCompatActivity() {
 
         findViewById<ImageButton>(R.id.btnCalculadora).setOnClickListener {
             val intent = Intent(this, Calculadora::class.java)
+            startActivity(intent)
+        }
+
+        findViewById<ImageButton>(R.id.btnConversor).setOnClickListener {
+            val intent = Intent(this, PantallaConversor::class.java)
+            startActivity(intent)
+        }
+
+        findViewById<ImageButton>(R.id.btnJuego).setOnClickListener {
+            val intent = Intent(this, PantallaJuegos::class.java)
             startActivity(intent)
         }
     }
